@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaminöfen und Schornsteine in Niebüll | Broder Brodersen</title>
+<meta name="description" content="Kaminöfen, Kaminanlagen und Schornsteine in Niebüll. 41 Öfen zur persönlichen Auswahl in Nordfriesland, Beratung in der Ausstellung oder bei Ihnen zu Hause.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#B52B2B', hover: '#D24141', dark: '#8E2020' },
+          ink: '#333333'
+        },
+        fontFamily: { sans: ['Lato', 'Arial', 'sans-serif'] }
+      }
+    }
+  };
+</script>
+<style>
+  :root {
+    --brand: #B52B2B;
+    --brand-hover: #D24141;
+    --brand-dark: #8E2020;
+    --ink: #333333;
+    --paper: #FFFFFF;
+    --soft: #F7F4F2;
+    --line: #E6E0DC;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { color: var(--ink); background: var(--paper); font-family: 'Lato', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; }
+
+  /* Scroll-Fortschritt */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+
+  /* Reveal beim Scrollen */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .card.reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+  .js .card.reveal.in:hover { transform: translateY(-4px); }
+  .js .reveal.d1 { transition-delay: .08s; }
+  .js .reveal.d2 { transition-delay: .16s; }
+  .js .reveal.d3 { transition-delay: .24s; }
+
+  /* Hover-Übergänge */
+  .btn { transition: background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .card { transition: transform .35s ease, box-shadow .35s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(51,51,51,.12); }
+  .link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .3s ease; }
+  .link-u:hover { background-size: 100% 2px; }
+
+  /* Hero-Titel: Wort für Wort */
+  .hw { display: inline-block; opacity: 0; transform: translateY(18px); animation: wordIn .6s ease forwards; }
+  @keyframes wordIn { to { opacity: 1; transform: none; } }
+
+  /* Slider im Hero */
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .slide.on { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Zählende Zahlen */
+  .count { font-variant-numeric: tabular-nums; }
+
+  /* Laufband */
+  .marquee { overflow: hidden; }
+  .marquee-track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Wort-für-Wort-Statement */
+  .wordlight span { color: #bbb; transition: color .35s ease; }
+  .wordlight span.lit { color: var(--brand); }
+
+  /* Projekt-Finder */
+  .opt { transition: all .25s ease; }
+  .opt:hover { border-color: var(--brand); color: var(--brand); }
+  .opt[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .panel { animation: panelIn .5s ease both; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Scroll-Sequenz: Textstufen */
+  .stage { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .stage.on { opacity: 1; transform: none; }
+
+  /* Mobile Menü */
+  #mobilemenu { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  #mobilemenu.open { max-height: 420px; }
+
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .3s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .hw { opacity: 1; transform: none; animation: none; }
+    .slide { transition: none; }
+    .marquee-track { animation: none; }
+    .wordlight span { color: var(--brand); transition: none; }
+    .btn, .card, .opt, .link-u { transition: none; }
+    .btn:hover, .card:hover { transform: none; }
+    .panel { animation: none; }
+  }
+</style>
+</head>
+<body class="antialiased">
+<div id="progress" aria-hidden="true"></div>
+
+<!-- Kopfbereich, bleibt beim Scrollen sichtbar -->
+<header id="top" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#E6E0DC] transition-shadow duration-300">
+  <div class="mx-auto max-w-6xl px-4 h-20 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center shrink-0" aria-label="Broder Brodersen, zur Startseite">
+      <img src="img/logo.webp" alt="Broder Brodersen Kamin Ofen Experte" width="260" height="80" class="h-12 w-auto">
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-[15px] font-bold" aria-label="Hauptnavigation">
+      <a href="#leistungen" class="link-u">Leistungen</a>
+      <a href="#warum" class="link-u">Warum wir</a>
+      <a href="#ueber-uns" class="link-u">Über uns</a>
+      <a href="#faq" class="link-u">Fragen</a>
+      <a href="#kontakt" class="link-u">Kontakt</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+494667951025" class="btn hidden sm:inline-flex items-center gap-2 rounded px-4 py-2.5 border-2 border-brand text-brand font-bold hover:bg-brand hover:text-white">
+        <span aria-hidden="true">&#9742;</span> 04667 951025
+      </a>
+      <a href="#kontakt" class="btn inline-flex items-center rounded bg-brand px-4 py-2.5 font-bold text-white hover:bg-brand-hover">Beratung anfragen</a>
+      <button id="burger" class="lg:hidden ml-1 p-2 rounded border border-[#E6E0DC]" aria-expanded="false" aria-controls="mobilemenu" aria-label="Menü öffnen">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobilemenu" class="lg:hidden border-t border-[#E6E0DC] bg-white" aria-label="Mobile Navigation">
+    <div class="px-4 py-3 flex flex-col">
+      <a href="#leistungen" class="py-3 border-b border-[#f0ebe8] font-bold">Leistungen</a>
+      <a href="#warum" class="py-3 border-b border-[#f0ebe8] font-bold">Warum wir</a>
+      <a href="#ueber-uns" class="py-3 border-b border-[#f0ebe8] font-bold">Über uns</a>
+      <a href="#faq" class="py-3 border-b border-[#f0ebe8] font-bold">Fragen</a>
+      <a href="#kontakt" class="py-3 font-bold">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. Hero -->
+<section class="relative overflow-hidden bg-[#F7F4F2]">
+  <div class="mx-auto max-w-6xl px-4 py-14 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-black leading-[1.08] text-ink" id="hero-title">
+        Kaminöfen, Kaminanlagen und Schornsteine in Niebüll
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl leading-relaxed text-ink/85 max-w-xl">
+        41 Öfen zur persönlichen Auswahl in Nordfriesland. Wir beraten Sie in unserer Ausstellung oder gern bei Ihnen zu Hause, damit Ofen und Schornstein wirklich zusammenpassen.
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-3">
+        <a href="#kontakt" class="btn inline-flex justify-center items-center rounded bg-brand px-7 py-4 text-lg font-bold text-white hover:bg-brand-hover">Beratung vereinbaren</a>
+        <a href="tel:+494667951025" class="btn inline-flex justify-center items-center gap-2 rounded border-2 border-brand px-7 py-4 text-lg font-bold text-brand hover:bg-brand hover:text-white">
+          <span aria-hidden="true">&#9742;</span> Jetzt anrufen: 04667 951025
+        </a>
+      </div>
+      <p class="mt-6 text-[15px] text-ink/70">Ausstellung in Niebüll, Gather Landstraße 40. Freitag 14 bis 18 Uhr und Samstag 10 bis 13 Uhr, weitere Termine nach Absprache.</p>
+    </div>
+
+    <!-- Slider aus den Originalbildern der Altseite -->
+    <div class="relative aspect-[4/3] rounded-md overflow-hidden shadow-xl bg-white" id="slider" aria-label="Bildbeispiele Kaminöfen">
+      <div class="slide on"><img src="img/slider-01.webp" alt="Kaminofen mit Glasfront in einem hellen Wohnraum" width="960" height="282"></div>
+      <div class="slide"><img src="img/slider-02.webp" alt="Dunkler Kaminofen vor großen Fenstern" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-03.webp" alt="Kaminofen mit warmer Wandgestaltung" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-04.webp" alt="Kaminofen als Raumteiler in einem modernen Wohnraum" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-05.webp" alt="Dreiseitig verglaster Kamin im Wohnzimmer" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-06.webp" alt="Schwarzer Kaminofen mit Glastür" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-07.webp" alt="Kachelofen in hellem Wohnraum" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-08.webp" alt="Speckstein-Kaminofen vor einem großen Fenster" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-09.webp" alt="Kamineinsatz in einem Wohnzimmer mit Holzablage" loading="lazy"></div>
+      <div class="slide"><img src="img/slider-10.webp" alt="Kachelofen in warmem Wohnraum" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Trust-Leiste mit zählenden Zahlen -->
+<section class="border-y border-[#E6E0DC] bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+    <div class="reveal">
+      <p class="text-4xl lg:text-5xl font-black text-brand count" data-count="41">41</p>
+      <p class="mt-2 text-[15px] font-bold">Öfen in der Ausstellung</p>
+    </div>
+    <div class="reveal d1">
+      <p class="text-4xl lg:text-5xl font-black text-brand count" data-count="10">10</p>
+      <p class="mt-2 text-[15px] font-bold">ausgewählte Hersteller</p>
+    </div>
+    <div class="reveal d2">
+      <p class="text-4xl lg:text-5xl font-black text-brand">1979</p>
+      <p class="mt-2 text-[15px] font-bold">Beginn der Leidenschaft für Kaminöfen</p>
+    </div>
+    <div class="reveal d3">
+      <p class="text-4xl lg:text-5xl font-black text-brand">Fr + Sa</p>
+      <p class="mt-2 text-[15px] font-bold">Ausstellung geöffnet</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Laufband mit den Herstellern -->
+<section class="marquee bg-brand text-white py-5" aria-label="Hersteller">
+  <div class="marquee-track text-xl lg:text-2xl font-black tracking-wide whitespace-nowrap" id="marquee">
+    <div class="flex gap-10 px-5" data-set>
+      <span>Lotus</span><span aria-hidden="true">·</span><span>Koppe</span><span aria-hidden="true">·</span><span>Morsø</span><span aria-hidden="true">·</span><span>Termatech</span><span aria-hidden="true">·</span><span>Olsberg</span><span aria-hidden="true">·</span><span>RIKA</span><span aria-hidden="true">·</span><span>Spartherm</span><span aria-hidden="true">·</span><span>Camina + Schmid</span><span aria-hidden="true">·</span><span>Haas + Sohn</span><span aria-hidden="true">·</span><span>Ganz Baukeramik</span><span aria-hidden="true">·</span>
+    </div>
+    <div class="flex gap-10 px-5" aria-hidden="true">
+      <span>Lotus</span><span>·</span><span>Koppe</span><span>·</span><span>Morsø</span><span>·</span><span>Termatech</span><span>·</span><span>Olsberg</span><span>·</span><span>RIKA</span><span>·</span><span>Spartherm</span><span>·</span><span>Camina + Schmid</span><span>·</span><span>Haas + Sohn</span><span>·</span><span>Ganz Baukeramik</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4b. Scroll-Sequenz: beim Scrollen fährt die Kamera ins Feuer (150 Einzelbilder) -->
+<section id="ofen-show" data-frames="video/frames/" class="relative bg-[#1E1412]" style="height:300vh">
+  <div class="sticky top-0 h-screen overflow-hidden">
+    <canvas id="ofen-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#1E1412] via-[#1E1412]/40 to-[#1E1412]/20"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex items-end md:items-center pb-16 md:pb-0">
+      <div class="grid w-full">
+        <div data-stage class="stage col-start-1 row-start-1 max-w-xl text-white">
+          <h2 class="text-4xl md:text-5xl font-black leading-tight">Ein Blick ins Feuer</h2>
+          <p class="mt-5 text-lg text-white/90">Hier beginnt die Wärme, die den ganzen Raum erfüllt.</p>
+        </div>
+        <div data-stage class="stage col-start-1 row-start-1 max-w-xl text-white">
+          <h2 class="text-4xl md:text-5xl font-black leading-tight">Wärme, die lange bleibt</h2>
+          <p class="mt-5 text-lg text-white/90">Speichersteine halten die Wärme je nach Modell einige Stunden oder bis zum nächsten Morgen.</p>
+        </div>
+        <div data-stage class="stage col-start-1 row-start-1 max-w-xl text-white">
+          <h2 class="text-4xl md:text-5xl font-black leading-tight">Beratung bis zum ersten Feuer</h2>
+          <p class="mt-5 text-lg text-white/90">Vom ersten Telefonat bis zur Inbetriebnahme begleiten wir Sie.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#kontakt" class="btn bg-brand hover:bg-brand-hover text-white font-bold rounded px-6 py-3.5">Beratung vereinbaren</a>
+            <a href="tel:+494667951025" class="btn border border-white/70 hover:bg-white hover:text-ink font-bold rounded px-6 py-3.5">04667 951025</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Leistungen: alternierende Bild/Text-Sektionen -->
+<section id="leistungen" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="reveal text-3xl sm:text-4xl font-black max-w-3xl leading-tight">Drei Wege zu Ihrer Wärme: Kaminofen, Kaminanlage oder Schornstein</h2>
+
+    <div class="mt-16 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="reveal">
+        <img src="img/kaminofen.webp" alt="Moderner Kaminofen in einem warm gestalteten Wohnraum mit Holzablage" width="1448" height="1086" loading="lazy" class="rounded-md shadow-lg w-full object-cover aspect-[4/3]">
+      </div>
+      <div class="reveal d1">
+        <h3 class="text-2xl sm:text-3xl font-black">Kaminöfen, die zu Ihrem Wohnraum passen</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ink/85">Von grauem Speckstein bis zu farbigen Varianten: Die Speichersteinmenge entscheidet, ob die Wärme einige Stunden oder bis zum nächsten Morgen anhält. Viele Modelle sind bis 360 Grad drehbar.</p>
+        <ul class="mt-6 space-y-3 text-[17px]">
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Unterschiedliche Speichersteinmengen</li>
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Wasseranschluss zur Unterstützung der Zentralheizung</li>
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Kontrollierte Be- und Entlüftung, DIBt-geprüft</li>
+        </ul>
+        <a href="#kontakt" class="btn link-u inline-block mt-8 font-bold text-brand">Passenden Ofen besprechen</a>
+      </div>
+    </div>
+
+    <div class="mt-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="reveal order-2 lg:order-1">
+        <h3 class="text-2xl sm:text-3xl font-black">Kaminanlagen ganz nach Ihren Wünschen</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ink/85">Ob Tür zum Hochschieben, dreiseitige Verglasung oder Tunnel-Kamin mit Durchsicht: Die Anlage wird nach Ihren Vorstellungen geplant. Auch die Befeuerung vom Flur ist möglich.</p>
+        <ul class="mt-6 space-y-3 text-[17px]">
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Feuerraum in 20, 40 oder 80 cm Höhe</li>
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Dreiseitige Verglasung oder Tunnel-Kamin mit Durchsicht</li>
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Befeuerung vom Flur möglich</li>
+        </ul>
+        <a href="#kontakt" class="btn link-u inline-block mt-8 font-bold text-brand">Kaminanlage anfragen</a>
+      </div>
+      <div class="reveal d1 order-1 lg:order-2">
+        <img src="img/kaminanlage.webp" alt="Individuell eingebaute dreiseitig verglaste Kaminanlage mit Holzablage" width="1448" height="1086" loading="lazy" class="rounded-md shadow-lg w-full object-cover aspect-[4/3]">
+      </div>
+    </div>
+
+    <div class="mt-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="reveal">
+        <img src="img/schornstein.webp" alt="Edelstahlschornstein auf einem Ziegeldach mit blauem Himmel" width="1448" height="1086" loading="lazy" class="rounded-md shadow-lg w-full object-cover aspect-[4/3]">
+      </div>
+      <div class="reveal d1">
+        <h3 class="text-2xl sm:text-3xl font-black">Schornsteine und Sanierung, fachgerecht abgenommen</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ink/85">Edelstahlschornstein poliert, matt oder in jedem RAL-Ton, oder ein Leichtbauschornstein, zum Beispiel mit Schieferkopf. Erfüllt ein vorhandener Schornstein seine Aufgabe nicht mehr, ist eine Sanierung möglich, in vielen Fällen in einem halben Tag.</p>
+        <ul class="mt-6 space-y-3 text-[17px]">
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Edelstahl oder Leichtbau, je nach Gegebenheiten am Haus</li>
+          <li class="flex gap-3"><span class="text-brand font-black" aria-hidden="true">&#10003;</span> Abnahme durch Ihren bevollmächtigten Schornsteinfegermeister</li>
+        </ul>
+        <a href="#kontakt" class="btn link-u inline-block mt-8 font-bold text-brand">Schornstein prüfen lassen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Warum wir -->
+<section id="warum" class="bg-[#F7F4F2] py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="reveal text-3xl sm:text-4xl font-black max-w-3xl leading-tight">Was Sie bei uns konkret bekommen</h2>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="reveal card bg-white rounded-md p-7 border border-[#E6E0DC]">
+        <p class="text-brand text-4xl font-black" aria-hidden="true">01</p>
+        <h3 class="mt-4 text-xl font-black">Beratung bei Ihnen zu Hause</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ink/85">Auf Wunsch kommen wir ins Haus und sehen uns Bedingungen und Schornstein an. Nur wenn Ofen und Schornstein zueinander passen, sind Sie mit der Abbrandqualität zufrieden.</p>
+      </article>
+      <article class="reveal d1 card bg-white rounded-md p-7 border border-[#E6E0DC]">
+        <p class="text-brand text-4xl font-black" aria-hidden="true">02</p>
+        <h3 class="mt-4 text-xl font-black">Die größte Ausstellung in Nordfriesland</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ink/85">41 Öfen zur persönlichen Auswahl, dazu Kaminanlagen und Schornsteine. Sie sehen die Modelle live statt nur auf dem Bildschirm.</p>
+      </article>
+      <article class="reveal d2 card bg-white rounded-md p-7 border border-[#E6E0DC]">
+        <p class="text-brand text-4xl font-black" aria-hidden="true">03</p>
+        <h3 class="mt-4 text-xl font-black">Service bis zur Inbetriebnahme</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ink/85">Vor der Lieferung gibt es ein erstes Telefonat. Dann folgen Anschluss an den vorhandenen Schornsteinzug, Kernbohrung bei Bedarf und eine Erklärung der Handhabung.</p>
+      </article>
+      <article class="reveal d3 card bg-white rounded-md p-7 border border-[#E6E0DC]">
+        <p class="text-brand text-4xl font-black" aria-hidden="true">04</p>
+        <h3 class="mt-4 text-xl font-black">Qualität, die man sieht</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ink/85">Präzise gelaserte Formen und saubere Scheiben. Moderne Öfen erfüllen die aktuelle Feinstaub-Grenze von maximal 25 mg. Ein guter Ofen kann 20 bis 30 Jahre halten.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Widget: Projekt-Finder -->
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-4xl px-4">
+    <h2 class="reveal text-3xl sm:text-4xl font-black leading-tight">Welcher Ofen oder welche Lösung passt zu Ihnen?</h2>
+    <p class="reveal mt-4 text-lg text-ink/85">Zwei kurze Fragen, dann sehen Sie, worauf es bei Ihrer Situation ankommt. Das Ergebnis schickt Ihr Anliegen direkt in die Anfrage.</p>
+
+    <div class="reveal mt-10 rounded-md border border-[#E6E0DC] bg-white p-6 sm:p-10 shadow-sm" id="finder">
+      <div id="finder-body" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA-Block mit direkter Telefonnummer -->
+<section class="bg-brand text-white py-16 lg:py-20">
+  <div class="mx-auto max-w-6xl px-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <div class="reveal max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl font-black leading-tight">Lieber direkt sprechen? Rufen Sie uns an.</h2>
+      <p class="mt-4 text-lg text-white/90">Am Telefon oder vor Ort klären wir, was zu Ihrem Zuhause und Ihrem Schornstein passt.</p>
+    </div>
+    <div class="reveal d1 flex flex-col sm:flex-row gap-3">
+      <a href="tel:+494667951025" class="btn inline-flex justify-center items-center rounded bg-white px-7 py-4 text-lg font-black text-brand hover:bg-[#F7F4F2]">04667 951025</a>
+      <a href="tel:+491713145645" class="btn inline-flex justify-center items-center rounded border-2 border-white px-7 py-4 text-lg font-bold text-white hover:bg-white hover:text-brand">Mobil: 0171 3145645</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Über uns mit Wort-für-Wort-Statement -->
+<section id="ueber-uns" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4">
+    <!-- KI-Beispielbild: vor dem Live-Schalten durch ein echtes Teamfoto ersetzen -->
+    <figure class="reveal mb-14 lg:mb-20">
+      <img src="img/team-beispiel.jpg" alt="Beispielbild: Team im Ausstellungsraum neben einem Kaminofen" width="1168" height="880" loading="lazy" class="rounded-md shadow-lg w-full aspect-[4/3] object-cover object-[50%_30%]">
+    </figure>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+    <div>
+      <h2 class="reveal text-3xl sm:text-4xl font-black leading-tight">Seit 1979 ist der Kaminofen für Broder Brodersen Leidenschaft</h2>
+      <div class="reveal mt-8 space-y-5 text-lg leading-relaxed text-ink/85">
+        <p>Die Geschichte begann in Hamburg. Nach Lehre und BWL-Studium machte sich Broder Brodersen mit dänischem Kunstgewerbe selbstständig. Bald kaufte er die ersten Kaminöfen in Dänemark ein und bot sie vor seinem Geschäft an.</p>
+        <p>Aus den Anfängen mit zehn Händlern in Deutschland entstanden mehrere Fachgeschäfte in Hamburg und Umgebung. Die Läden hat er inzwischen an seine Mitarbeiter übergeben. In Niebüll betreut er heute die Ausstellung und die Beratung.</p>
+      </div>
+    </div>
+    <div class="reveal d1 lg:pt-16">
+      <figure class="bg-[#F7F4F2] rounded-md p-8 sm:p-10 border-l-4 border-brand">
+        <blockquote class="wordlight text-2xl sm:text-3xl font-black leading-snug" id="quote">
+          <span>„Ein</span> <span>Leben</span> <span>ohne</span> <span>Ofen</span> <span>gibt</span> <span>es</span> <span>für</span> <span>mich</span> <span>nicht!“</span>
+        </blockquote>
+        <figcaption class="mt-6 text-[16px] font-bold">Broder Brodersen, Kamin-Ofen Experte</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ mit FAQ-Schema -->
+<section id="faq" class="bg-[#F7F4F2] py-20 lg:py-28">
+  <div class="mx-auto max-w-3xl px-4">
+    <h2 class="reveal text-3xl sm:text-4xl font-black leading-tight">Typische Fragen zu Kaminöfen und Schornsteinen</h2>
+    <div class="mt-10 space-y-3">
+      <details class="reveal card bg-white rounded-md border border-[#E6E0DC] p-5">
+        <summary class="flex justify-between items-center gap-4 font-black text-lg">Wie lange hält ein Kaminofen?<span class="chev text-brand text-xl" aria-hidden="true">&#9662;</span></summary>
+        <p class="mt-4 text-[17px] leading-relaxed text-ink/85">Ein guter Kaminofen kann 20 bis 30 Jahre seinen Dienst tun. Grundvoraussetzung sind ehrliche Handarbeit und stabiles Material.</p>
+      </details>
+      <details class="reveal card bg-white rounded-md border border-[#E6E0DC] p-5">
+        <summary class="flex justify-between items-center gap-4 font-black text-lg">Wie viel Holz verbraucht ein Kaminofen?<span class="chev text-brand text-xl" aria-hidden="true">&#9662;</span></summary>
+        <p class="mt-4 text-[17px] leading-relaxed text-ink/85">Je fester der Ofen gebaut ist und je dichter die Türen schließen, desto weniger Holz braucht er. An einem Abend sind es oft maximal 4 bis 5 Scheite.</p>
+      </details>
+      <details class="reveal card bg-white rounded-md border border-[#E6E0DC] p-5">
+        <summary class="flex justify-between items-center gap-4 font-black text-lg">Wie oft muss die Asche entnommen werden?<span class="chev text-brand text-xl" aria-hidden="true">&#9662;</span></summary>
+        <p class="mt-4 text-[17px] leading-relaxed text-ink/85">Bei intensiver Verbrennung entsteht sehr wenig Asche. Etwa alle 4 Wochen sollte an die Entnahme gedacht werden.</p>
+      </details>
+      <details class="reveal card bg-white rounded-md border border-[#E6E0DC] p-5">
+        <summary class="flex justify-between items-center gap-4 font-black text-lg">Wie läuft es von der Beratung bis zur Lieferung ab?<span class="chev text-brand text-xl" aria-hidden="true">&#9662;</span></summary>
+        <p class="mt-4 text-[17px] leading-relaxed text-ink/85">Zuerst folgt ein Telefonat. Dann wird der Ofen geliefert, an den vorhandenen Schornsteinzug angeschlossen und die Handhabung erklärt. Die nötigen Unterlagen gehen an Ihren Schornsteinfegermeister.</p>
+      </details>
+      <details class="reveal card bg-white rounded-md border border-[#E6E0DC] p-5">
+        <summary class="flex justify-between items-center gap-4 font-black text-lg">Wann kann ich die Ausstellung besuchen?<span class="chev text-brand text-xl" aria-hidden="true">&#9662;</span></summary>
+        <p class="mt-4 text-[17px] leading-relaxed text-ink/85">Freitag von 14 bis 18 Uhr und Samstag von 10 bis 13 Uhr. Weitere Termine vereinbaren wir gern persönlich. Auf Wunsch kommen wir auch zu Ihnen ins Haus.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Kontakt mit Formular und Anfahrt -->
+<section id="kontakt" class="py-20 lg:py-28 scroll-mt-24">
+  <div class="mx-auto max-w-6xl px-4 grid lg:grid-cols-5 gap-12">
+    <div class="reveal lg:col-span-2">
+      <h2 class="text-3xl sm:text-4xl font-black leading-tight">Termin vereinbaren: schreiben oder anrufen</h2>
+      <div class="mt-8 space-y-6 text-[17px]">
+        <div>
+          <p class="font-black">Broder Brodersen</p>
+          <p>Gather Landstraße 40<br>25899 Niebüll</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Gather+Landstra%C3%9Fe+40+25899+Nieb%C3%BCll" target="_blank" rel="noopener" class="link-u inline-block mt-2 font-bold text-brand">Route in Google Maps öffnen</a>
+        </div>
+        <div>
+          <p class="font-black">Telefon und Mobil</p>
+          <p><a href="tel:+494667951025" class="link-u font-bold text-brand">04667 951025</a><br><a href="tel:+491713145645" class="link-u font-bold text-brand">0171 3145645</a></p>
+        </div>
+        <div>
+          <p class="font-black">Öffnungszeiten Ausstellung</p>
+          <p>Freitag: 14 bis 18 Uhr<br>Samstag: 10 bis 13 Uhr<br>Weitere Termine nach Absprache</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="kontaktform" class="reveal d1 lg:col-span-3 rounded-md border border-[#E6E0DC] bg-white p-6 sm:p-9 shadow-sm space-y-5" novalidate>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <label class="block">
+          <span class="block text-[15px] font-bold mb-2">Name *</span>
+          <input name="name" required autocomplete="name" class="w-full rounded border border-[#D8D0CB] px-4 py-3 text-[17px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+        </label>
+        <label class="block">
+          <span class="block text-[15px] font-bold mb-2">Telefon</span>
+          <input name="telefon" type="tel" autocomplete="tel" class="w-full rounded border border-[#D8D0CB] px-4 py-3 text-[17px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+        </label>
+      </div>
+      <label class="block">
+        <span class="block text-[15px] font-bold mb-2">E-Mail *</span>
+        <input name="email" type="email" required autocomplete="email" class="w-full rounded border border-[#D8D0CB] px-4 py-3 text-[17px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+      </label>
+      <label class="block">
+        <span class="block text-[15px] font-bold mb-2">Ihr Anliegen</span>
+        <select id="anliegen" name="anliegen" class="w-full rounded border border-[#D8D0CB] bg-white px-4 py-3 text-[17px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+          <option>Allgemeine Beratung</option>
+          <option>Kaminofen</option>
+          <option>Kaminanlage</option>
+          <option>Schornstein neu</option>
+          <option>Schornstein Sanierung</option>
+          <option>Besuch bei mir zu Hause</option>
+          <option>Sonstiges</option>
+        </select>
+      </label>
+      <label class="block">
+        <span class="block text-[15px] font-bold mb-2">Nachricht</span>
+        <textarea name="nachricht" rows="4" class="w-full rounded border border-[#D8D0CB] px-4 py-3 text-[17px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" placeholder="Zum Beispiel Raumgröße, Wunschmodell oder Ihre Fragen zum Schornstein"></textarea>
+      </label>
+      <label class="flex gap-3 text-[15px] leading-relaxed">
+        <input type="checkbox" name="datenschutz" required class="mt-1 h-5 w-5 accent-[#B52B2B]">
+        <span>Ich habe die <a href="https://broder-brodersen.de/info/datenschutzerklaerung" target="_blank" rel="noopener" class="link-u text-brand font-bold">Datenschutzerklärung</a> gelesen und willige ein, dass meine Angaben zur Beantwortung meiner Anfrage gespeichert werden. *</span>
+      </label>
+      <button type="submit" class="btn w-full rounded bg-brand px-7 py-4 text-lg font-black text-white hover:bg-brand-hover">Anfrage senden</button>
+      <p id="formstatus" class="text-[15px] text-ink/75" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-brand text-white pb-24 lg:pb-0">
+  <div class="mx-auto max-w-6xl px-4 py-10flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div>
+      <p class="text-xl font-black">Broder Brodersen</p>
+      <p class="text-white/90 mt-1">Kamin-Ofen Experte · Gather Landstraße 40 · 25899 Niebüll</p>
+    </div>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-bold" aria-label="Rechtliches">
+      <a href="https://broder-brodersen.de/info/impressum" target="_blank" rel="noopener" class="link-u">Impressum</a>
+      <a href="https://broder-brodersen.de/info/datenschutzerklaerung" target="_blank" rel="noopener" class="link-u">Datenschutz</a>
+      <a href="#top" class="link-u">Nach oben</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Mobile Schnellaktion: Anrufen -->
+<div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-[#E6E0DC] p-3 flex gap-3 shadow-[0_-6px_18px_rgba(0,0,0,.08)]">
+  <a href="tel:+494667951025" class="btn flex-1 inline-flex justify-center items-center rounded bg-brand py-3 font-black text-white">Anrufen</a>
+  <a href="#kontakt" class="btn flex-1 inline-flex justify-center items-center rounded border-2 border-brand py-3 font-black text-brand">Anfragen</a>
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasHover = window.matchMedia('(hover: hover)').matches;
+
+  /* Hero-Titel: Wort für Wort */
+  const h1 = document.getElementById('hero-title');
+  if (h1 && !reduce) {
+    const words = h1.textContent.trim().split(/\s+/);
+    h1.innerHTML = words.map((w, i) => '<span class="hw" style="animation-delay:' + (i * 90) + 'ms">' + w + '</span>').join(' ');
+  }
+
+  /* Scroll-Animationen (Reveal) */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  /* Zählende Zahlen */
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target, end = parseInt(el.dataset.count, 10);
+      if (reduce) { el.textContent = end; }
+      else {
+        const t0 = performance.now(), dur = 1400;
+        const step = (now) => {
+          const p = Math.min((now - t0) / dur, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach((c) => cio.observe(c));
+
+  /* Hero-Slider */
+  const slides = document.querySelectorAll('#slider .slide');
+  if (slides.length > 1 && !reduce) {
+    let idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('on');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('on');
+    }, 4500);
+  }
+
+  /* Laufband: Inhalt doppeln für endlosen Lauf */
+  const track = document.getElementById('marquee');
+  if (track && reduce) { track.querySelector('[aria-hidden="true"]').style.display = 'none'; }
+
+  /* Wort-für-Wort-Statement: scrollgekoppelt, per requestAnimationFrame gebündelt */
+  const quote = document.getElementById('quote');
+  const qWords = quote ? Array.from(quote.querySelectorAll('span')) : [];
+  let ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+        const bar = document.getElementById('progress');
+        if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+        const hdr = document.getElementById('top');
+        if (hdr) hdr.classList.toggle('shadow-md', y > 10);
+        if (quote && qWords.length) {
+          const r = quote.getBoundingClientRect(), vh = window.innerHeight;
+          let p = (vh * 0.9 - r.top) / (r.height + vh * 0.4);
+          p = Math.max(0, Math.min(1, p));
+          if (reduce) p = 1;
+          qWords.forEach((w, i) => w.classList.toggle('lit', p >= (i + 1) / qWords.length));
+        }
+        ticking = false;
+      });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Mobile Menü */
+  const burger = document.getElementById('burger');
+  const mm = document.getElementById('mobilemenu');
+  burger.addEventListener('click', () => {
+    const open = mm.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  });
+  mm.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    mm.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* Projekt-Finder */
+  const finder = document.getElementById('finder-body');
+  const flows = {
+    'Kaminofen': {
+      q: 'Wie lange soll die Wärme nachhalten?',
+      opts: [
+        { l: 'Einige Stunden', r: 'Für einige Stunden reicht ein Ofen mit weniger Speichersteinmasse. In der Ausstellung zeigen wir Ihnen Modelle, die genau dafür gebaut sind.' },
+        { l: 'Bis zum nächsten Morgen', r: 'Dafür sind Öfen mit mehr Speichersteinen geeignet, zum Beispiel aus Speckstein. Lassen Sie sich die Unterschiede vor Ort zeigen.' }
+      ]
+    },
+    'Kaminanlage': {
+      q: 'Was wünschen Sie sich besonders?',
+      opts: [
+        { l: 'Dreiseitige Glasfläche', r: 'Dreiseitige Verglasung bietet viel Blick aufs Feuer. Der Feuerraum ist in 20, 40 oder 80 cm Höhe möglich.' },
+        { l: 'Tür zum Hochschieben', r: 'Eine Tür zum Hochschieben gehört zu den Ausführungen, die wir ganz nach Ihren Vorstellungen planen.' },
+        { l: 'Befeuerung vom Flur', r: 'Die Befeuerung vom Flur ist möglich. Auch ein Tunnel-Kamin mit Durchsicht kommt in Frage.' }
+      ]
+    },
+    'Schornstein': {
+      q: 'Wie ist Ihre Ausgangslage?',
+      opts: [
+        { l: 'Es gibt noch keinen Schornstein', r: 'Dann kommen Edelstahl oder ein Leichtbauschornstein in Frage. Wir prüfen die Gegebenheiten an Ihrem Haus.' },
+        { l: 'Der Schornstein erfüllt seine Aufgabe nicht mehr', r: 'Eine Sanierung ist in vielen Fällen in einem halben Tag erledigt. Am besten schauen wir uns das vor Ort an.' }
+      ]
+    }
+  };
+  let state = { step: 'start' };
+  function render() {
+    if (state.step === 'start') {
+      finder.innerHTML = '<div class="panel">' +
+        '<p class="text-xl font-black">Was planen Sie?</p>' +
+        '<div class="mt-5 grid sm:grid-cols-3 gap-3">' +
+        ['Kaminofen', 'Kaminanlage', 'Schornstein'].map(k => '<button type="button" class="opt rounded border-2 border-[#D8D0CB] px-4 py-5 text-lg font-bold text-left" aria-pressed="false" data-pick="' + k + '">' + k + '</button>').join('') +
+        '</div></div>';
+    } else if (state.step === 'q') {
+      const f = flows[state.kind];
+      finder.innerHTML = '<div class="panel">' +
+        '<p class="text-xl font-black">' + f.q + '</p>' +
+        '<div class="mt-5 grid gap-3">' +
+        f.opts.map((o, i) => '<button type="button" class="opt rounded border-2 border-[#D8D0CB] px-5 py-4 text-[17px] font-bold text-left" aria-pressed="false" data-answer="' + i + '">' + o.l + '</button>').join('') +
+        '</div>' +
+        '<button type="button" class="link-u mt-6 text-brand font-bold" data-back="1">Zurück</button>' +
+        '</div>';
+    } else if (state.step === 'result') {
+      const f = flows[state.kind];
+      const text = f.opts[state.answer].r;
+      finder.innerHTML = '<div class="panel">' +
+        '<p class="text-xl font-black">' + state.kind + ': ' + f.opts[state.answer].l + '</p>' +
+        '<p class="mt-3 text-[17px] leading-relaxed text-ink/85">' + text + '</p>' +
+        '<div class="mt-7 flex flex-col sm:flex-row gap-3">' +
+        '<button type="button" class="btn rounded bg-brand px-6 py-3.5 font-black text-white hover:bg-brand-hover" data-send="1">Beratung zu diesem Ergebnis anfragen</button>' +
+        '<button type="button" class="btn rounded border-2 border-[#D8D0CB] px-6 py-3.5 font-bold hover:border-brand" data-restart="1">Neu starten</button>' +
+        '</div></div>';
+    }
+  }
+  finder.addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.pick) { state = { step: 'q', kind: t.dataset.pick }; }
+    else if (t.dataset.answer !== undefined) { state = { step: 'result', kind: state.kind, answer: parseInt(t.dataset.answer, 10) }; }
+    else if (t.dataset.back) { state = { step: 'start' }; }
+    else if (t.dataset.restart) { state = { step: 'start' }; }
+    else if (t.dataset.send) {
+      const sel = document.getElementById('anliegen');
+      const map = { 'Kaminofen': 'Kaminofen', 'Kaminanlage': 'Kaminanlage' };
+      let val = map[state.kind];
+      if (state.kind === 'Schornstein') { val = state.answer === 0 ? 'Schornstein neu' : 'Schornstein Sanierung'; }
+      [...sel.options].forEach((o) => { if (o.text === val) sel.value = o.text; });
+      document.getElementById('kontakt').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      const nm = document.querySelector('#kontaktform input[name="name"]');
+      setTimeout(() => nm && nm.focus({ preventScroll: true }), 500);
+      return;
+    }
+    render();
+  });
+  render();
+
+  /* Kontaktformular: ohne Backend öffnet sich das E-Mail-Programm mit der Anfrage */
+  const form = document.getElementById('kontaktform');
+  const status = document.getElementById('formstatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (!d.get('name') || !d.get('email') || !d.get('datenschutz')) {
+      status.textContent = 'Bitte füllen Sie Name, E-Mail und die Zustimmung aus.';
+      return;
+    }
+    const subject = encodeURIComponent('Anfrage über die Website: ' + d.get('anliegen'));
+    const body = encodeURIComponent(
+      'Name: ' + d.get('name') + '\n' +
+      'Telefon: ' + (d.get('telefon') || '-') + '\n' +
+      'E-Mail: ' + d.get('email') + '\n' +
+      'Anliegen: ' + d.get('anliegen') + '\n\n' +
+      (d.get('nachricht') || '')
+    );
+    window.location.href = 'mailto:broder@brodersen.eu?subject=' + subject + '&body=' + body;
+    status.textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Alternativ erreichen Sie uns unter 04667 951025.';
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Broder Brodersen Kamin-Ofen Experte",
+  "image": "https://broder-brodersen.de/images/produkte/kaminofen.webp",
+  "telephone": "+494667951025",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gather Landstraße 40",
+    "postalCode": "25899",
+    "addressLocality": "Niebüll",
+    "addressCountry": "DE"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "14:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:00" }
+  ],
+  "areaServed": "Nordfriesland",
+  "description": "Kaminöfen, Kaminanlagen und Schornsteine in Niebüll. Ausstellung mit 41 Öfen und Beratung bei Ihnen zu Hause."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Wie lange hält ein Kaminofen?", "acceptedAnswer": { "@type": "Answer", "text": "Ein guter Kaminofen kann 20 bis 30 Jahre seinen Dienst tun. Grundvoraussetzung sind ehrliche Handarbeit und stabiles Material." } },
+    { "@type": "Question", "name": "Wie viel Holz verbraucht ein Kaminofen?", "acceptedAnswer": { "@type": "Answer", "text": "Je fester der Ofen gebaut ist und je dichter die Türen schließen, desto weniger Holz braucht er. An einem Abend sind es oft maximal 4 bis 5 Scheite." } },
+    { "@type": "Question", "name": "Wie oft muss die Asche entnommen werden?", "acceptedAnswer": { "@type": "Answer", "text": "Bei intensiver Verbrennung entsteht sehr wenig Asche. Etwa alle 4 Wochen sollte an die Entnahme gedacht werden." } },
+    { "@type": "Question", "name": "Wie läuft es von der Beratung bis zur Lieferung ab?", "acceptedAnswer": { "@type": "Answer", "text": "Zuerst folgt ein Telefonat. Dann wird der Ofen geliefert, an den vorhandenen Schornsteinzug angeschlossen und die Handhabung erklärt. Die nötigen Unterlagen gehen an Ihren Schornsteinfegermeister." } },
+    { "@type": "Question", "name": "Wann kann ich die Ausstellung besuchen?", "acceptedAnswer": { "@type": "Answer", "text": "Freitag von 14 bis 18 Uhr und Samstag von 10 bis 13 Uhr. Weitere Termine vereinbaren wir gern persönlich. Auf Wunsch kommen wir auch zu Ihnen ins Haus." } }
+  ]
+}
+</script>
+<script>
+/* Scroll-Sequenz: Scroll steuert das Einzelbild, Anzeige geglättet */
+(function () {
+  const sec = document.getElementById('ofen-show');
+  const canvas = document.getElementById('ofen-canvas');
+  if (!sec || !canvas) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctx = canvas.getContext('2d');
+  const stages = [...sec.querySelectorAll('[data-stage]')];
+  const N = 150;
+  const frames = new Array(N);
+  let current = 0, target = 0;
+  for (let i = 0; i < N; i++) {
+    const im = new Image();
+    im.onload = () => { frames[i] = im; if (i === Math.round(current)) draw(); };
+    im.src = sec.dataset.frames + 'f_' + String(i + 1).padStart(3, '0') + '.jpg';
+  }
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  function draw() {
+    let img = frames[Math.round(current)];
+    if (!img) { for (let k = Math.round(current); k >= 0; k--) { if (frames[k]) { img = frames[k]; break; } } }
+    if (!img) return;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const s = Math.max(w / img.width, h / img.height);
+    const dw = img.width * s, dh = img.height * s;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  }
+  function scrollState() {
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - window.innerHeight;
+    const p = Math.min(Math.max(-r.top / total, 0), 1);
+    target = reduce ? N - 1 : p * (N - 1);
+    const n = stages.length;
+    stages.forEach((s, i) => s.classList.toggle('on', Math.min(Math.floor(p * n), n - 1) === i));
+  }
+  function loop() {
+    const d = target - current;
+    if (Math.abs(d) > 0.01) { current += d * 0.25; draw(); }
+    else if (current !== target) { current = target; draw(); }
+    requestAnimationFrame(loop);
+  }
+  size();
+  scrollState();
+  current = target;
+  draw();
+  addEventListener('scroll', scrollState, { passive: true });
+  addEventListener('resize', () => { size(); scrollState(); });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
